@@ -673,3 +673,66 @@
   border-radius: 50%;
   background: #38bdf8;
 }
+
+/* Natural Brand Colors for Sidebar Bottom Social Icons */
+.sidebar-socials-horizontal {
+  margin-bottom: 0 !important;
+  gap: 1rem !important;
+}
+
+.sidebar-socials-horizontal a.social-icon.github {
+  color: #f8fafc !important;
+  background: rgba(248, 250, 252, 0.08);
+  border-color: rgba(248, 250, 252, 0.2);
+}
+
+.sidebar-socials-horizontal a.social-icon.linkedin {
+  color: #0a66c2 !important;
+  background: rgba(10, 102, 194, 0.12);
+  border-color: rgba(10, 102, 194, 0.35);
+}
+
+.sidebar-socials-horizontal a.social-icon.telegram {
+  color: #26a5e4 !important;
+  background: rgba(38, 165, 228, 0.12);
+  border-color: rgba(38, 165, 228, 0.35);
+}
+
+.sidebar-socials-horizontal a.social-icon.email {
+  color: #ea4335 !important;
+  background: rgba(234, 67, 53, 0.12);
+  border-color: rgba(234, 67, 53, 0.35);
+}
+
+.sidebar-socials-horizontal a.social-icon:hover {
+  transform: translateY(-3px) scale(1.08) !important;
+  text-shadow: none !important;
+}
+
+.sidebar-socials-horizontal a.social-icon.github:hover {
+  color: #ffffff !important;
+  background: rgba(248, 250, 252, 0.18) !important;
+  border-color: rgba(248, 250, 252, 0.5) !important;
+  box-shadow: 0 6px 16px rgba(248, 250, 252, 0.18) !important;
+}
+
+.sidebar-socials-horizontal a.social-icon.linkedin:hover {
+  color: #ffffff !important;
+  background: #0a66c2 !important;
+  border-color: #0a66c2 !important;
+  box-shadow: 0 6px 16px rgba(10, 102, 194, 0.4) !important;
+}
+
+.sidebar-socials-horizontal a.social-icon.telegram:hover {
+  color: #ffffff !important;
+  background: #26a5e4 !important;
+  border-color: #26a5e4 !important;
+  box-shadow: 0 6px 16px rgba(38, 165, 228, 0.4) !important;
+}
+
+.sidebar-socials-horizontal a.social-icon.email:hover {
+  color: #ffffff !important;
+  background: #ea4335 !important;
+  border-color: #ea4335 !important;
+  box-shadow: 0 6px 16px rgba(234, 67, 53, 0.4) !important;
+}
