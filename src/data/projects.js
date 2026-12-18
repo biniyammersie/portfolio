@@ -4,6 +4,8 @@ export const projects = [
     title: "MovieDB (Netflix Clone)",
     address: "moviedb-livid.vercel.app",
     url: "https://moviedb-livid.vercel.app/",
+    image: "/images/netflix-project.png",
+    imageAlt: "MovieDB Netflix Clone project preview",
     themeClass: "moviedb-theme",
     description:
       "A Netflix-inspired movie discovery web application featuring trending titles, categorized carousels, and an immersive dark streaming interface.",
@@ -12,7 +14,6 @@ export const projects = [
       { label: "CSS3", className: "tag-css" },
       { label: "TMDB API", className: "tag-api" },
     ],
-    previewType: "moviedb",
     ariaLabel: "View live demo for MovieDB Netflix Clone",
   },
   {
@@ -20,6 +21,8 @@ export const projects = [
     title: "ChatGPT Clone",
     address: "chatgpt12-kfq6ir4wa-evangadi7.vercel.app",
     url: "https://chatgpt12-kfq6ir4wa-evangadi7.vercel.app/",
+    image: "/images/chatgpt-project.jpg",
+    imageAlt: "ChatGPT Clone project preview",
     themeClass: "chatgpt-theme",
     description:
       "An interactive AI chat interface inspired by ChatGPT with conversational prompt handling, clean message threads, and a responsive layout.",
@@ -28,7 +31,6 @@ export const projects = [
       { label: "JavaScript", className: "tag-js" },
       { label: "AI API", className: "tag-api" },
     ],
-    previewType: "chatgpt",
     ariaLabel: "View live demo for ChatGPT Clone",
   },
   {
@@ -36,6 +38,8 @@ export const projects = [
     title: "Evangadi AI-Forum",
     address: "forum.abdusebur.com",
     url: "https://forum.abdusebur.com/",
+    image: "/images/evangadi-forum.jpg",
+    imageAlt: "Evangadi AI-Forum project preview",
     themeClass: "forum-theme",
     description:
       "A full-stack Q&A community forum platform where developers ask questions, share answers, and collaborate with AI-assisted discussion features.",
@@ -44,7 +48,6 @@ export const projects = [
       { label: "Node.js", className: "tag-node" },
       { label: "MySQL", className: "tag-db" },
     ],
-    previewType: "forum",
     ariaLabel: "View live demo for Evangadi AI-Forum",
   },
 ];

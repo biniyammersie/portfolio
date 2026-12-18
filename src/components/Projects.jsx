@@ -1,79 +1,6 @@
 import { useEffect, useRef } from "react";
 import { projects } from "../data/projects";
 
-function ProjectPreview({ type }) {
-  if (type === "moviedb") {
-    return (
-      <div className="project-live-preview moviedb-preview">
-        <div className="preview-topbar">
-          <span className="preview-brand-red">NETFLIX</span>
-          <div className="preview-nav-dots">
-            <span>Home</span>
-            <span>Movies</span>
-            <span>Trending</span>
-          </div>
-        </div>
-        <div className="preview-hero-banner">
-          <span className="preview-pill">Featured Release</span>
-          <h4>Trending Cinema</h4>
-          <p>Stream trailers &amp; discover top-rated films</p>
-        </div>
-        <div className="preview-poster-row">
-          <div className="poster-tile poster-1" />
-          <div className="poster-tile poster-2" />
-          <div className="poster-tile poster-3" />
-          <div className="poster-tile poster-4" />
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "chatgpt") {
-    return (
-      <div className="project-live-preview chatgpt-preview">
-        <div className="chat-sidebar-mini">
-          <div className="chat-new-btn">+ New chat</div>
-          <div className="chat-history-line" />
-          <div className="chat-history-line short" />
-        </div>
-        <div className="chat-main-mini">
-          <div className="chat-bubble user">How can I structure a React app?</div>
-          <div className="chat-bubble assistant">
-            Organize components by feature, keep state local where possible, and extract
-            reusable hooks.
-          </div>
-          <div className="chat-input-bar">Message ChatGPT...</div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="project-live-preview forum-preview">
-      <div className="forum-topbar">
-        <span className="forum-brand">EVANGADI AI-FORUM</span>
-        <span className="forum-cta-pill">Ask Question</span>
-      </div>
-      <div className="forum-thread-list">
-        <div className="forum-thread-item">
-          <span className="thread-avatar">B</span>
-          <div>
-            <h5>How to connect Express API with MySQL pool?</h5>
-            <span>12 answers · AI Summary available</span>
-          </div>
-        </div>
-        <div className="forum-thread-item">
-          <span className="thread-avatar">E</span>
-          <div>
-            <h5>React Router protected routes best practices</h5>
-            <span>8 answers · Active discussion</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Projects() {
   const swiperContainerRef = useRef(null);
 
@@ -137,7 +64,11 @@ export default function Projects() {
                       <div className="browser-address">{project.address}</div>
                     </div>
                     <div className="browser-body">
-                      <ProjectPreview type={project.previewType} />
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        loading="lazy"
+                      />
                     </div>
                   </div>
 
