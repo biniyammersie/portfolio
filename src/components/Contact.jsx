@@ -10,7 +10,7 @@ export default function Contact() {
     subject: "",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState({ state: "idle", text: "" });
 
   const handleCopyEmail = async () => {
     try {
@@ -27,11 +27,55 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [id]: value }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setSubmitted(true);
-    setFormData({ name: "", email: "", subject: "", message: "" });
-    setTimeout(() => setSubmitted(false), 4000);
+    setStatus({ state: "sending", text: "Sending message..." });
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject || "Portfolio Contact Inquiry",
+          message: formData.message,
+          _subject: formData.subject
+            ? `Portfolio: ${formData.subject}`
+            : `New Portfolio Message from ${formData.name}`,
+          _captcha: "false",
+          _template: "table",
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || result.success === "false") {
+        throw new Error(result.message || "Failed to send message");
+      }
+
+      setStatus({
+        state: "success",
+        text: "Message sent to biniyammersie@gmail.com!",
+      });
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      setTimeout(() => setStatus({ state: "idle", text: "" }), 5000);
+    } catch {
+      const mailtoSubject = encodeURIComponent(
+        formData.subject || `Portfolio Inquiry from ${formData.name}`
+      );
+      const mailtoBody = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+      );
+      window.location.href = `mailto:${EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
+      setStatus({
+        state: "error",
+        text: "Opening your email app to send the message...",
+      });
+      setTimeout(() => setStatus({ state: "idle", text: "" }), 5000);
+    }
   };
 
   return (
@@ -176,13 +220,22 @@ export default function Contact() {
                       required
                     />
                   </div>
-                  <div className="col-12 d-flex align-items-center gap-3">
-                    <button type="submit" className="btn btn-primary btn-contact-submit">
-                      Send Message
+                  <div className="col-12 d-flex flex-wrap align-items-center gap-3">
+                    <button
+                      type="submit"
+                      className="btn btn-primary btn-contact-submit"
+                      disabled={status.state === "sending"}
+                    >
+                      {status.state === "sending" ? "Sending..." : "Send Message"}
                     </button>
-                    {submitted && (
-                      <span className="text-info small">
-                        Message received! Thank you for reaching out.
+                    {status.text && (
+                      <span
+                        className={`small ${
+                          status.state === "error" ? "text-warning" : "text-info"
+                        }`}
+                        role="status"
+                      >
+                        {status.text}
                       </span>
                     )}
                   </div>
