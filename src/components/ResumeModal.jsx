@@ -78,10 +78,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <strong>Wollo University — College of Informatics</strong>
                 <span>Second-Year Student</span>
               </div>
-              <p>
-                B.Sc. in Software Engineering · CGPA: 3.73 (Data Structures &amp;
-                Algorithms A+, OOP A, Operating Systems A, Advanced Database Systems A)
-              </p>
+              <p>B.Sc. in Software Engineering · CGPA: 3.73</p>
             </div>
             <div className="resume-item">
               <div className="resume-item-head">
@@ -95,10 +92,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <strong>Alpha University College</strong>
                 <span>Second-Year Student</span>
               </div>
-              <p>
-                B.A. in Business Management · CGPA: 4.00 (Systems Analysis &amp; Design A,
-                Fundamentals of Information System A, Managerial Economics A+)
-              </p>
+              <p>B.A. in Business Management · CGPA: 4.00</p>
             </div>
           </section>
 
