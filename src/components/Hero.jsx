@@ -1,9 +1,9 @@
 import { useTypewriter } from "../hooks/useTypewriter";
 
 const HERO_WORDS = [
-  "Front-End Developer",
+  "AI-Powered Full-Stack Developer",
   "Software Engineering Student",
-  "Lifelong Learner",
+  "AI & Web Engineer",
 ];
 
 export default function Hero() {
@@ -40,7 +40,7 @@ export default function Hero() {
               </span>
             </div>
             <p className="hero-description">
-              Transforming complex problems into elegant front-end solutions.
+              Building AI-powered full-stack web applications that turn complex problems into fast, intuitive experiences.
             </p>
             <a
               href="#projects"

@@ -28,9 +28,9 @@ const FEATURES = [
 ];
 
 const STATS = [
-  { target: 3, label: "Projects", delay: "100" },
-  { target: 5, label: "Technologies", delay: "200" },
-  { target: 2, label: "Learning Journey", delay: "300" },
+  { target: 6, label: "Projects", delay: "100" },
+  { target: 10, label: "Technologies", delay: "200" },
+  { target: 4, label: "Learning Journey", delay: "300" },
 ];
 
 function AnimatedCounter({ target }) {

@@ -1,6 +1,9 @@
 import { useTypewriter } from "../hooks/useTypewriter";
 
-const SIDEBAR_WORDS = ["Full-Stack Developer", "Software Engineering Student"];
+const SIDEBAR_WORDS = [
+  "AI-Powered Full-Stack Developer",
+  "Software Engineering Student",
+];
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", iconClass: "fa-solid fa-house icon-home" },
