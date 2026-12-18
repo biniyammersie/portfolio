@@ -1,0 +1,282 @@
+/* Project Mockup Previews & New Tech Tags */
+.project-live-preview {
+  width: 100%;
+  height: 100%;
+  min-height: 210px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: "Inter", sans-serif;
+  user-select: none;
+}
+
+/* MovieDB / Netflix Clone Preview */
+.moviedb-preview {
+  background: linear-gradient(145deg, #141414 0%, #1f0a0c 55%, #0b0b0f 100%);
+  color: #ffffff;
+}
+
+.preview-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+}
+
+.preview-brand-red {
+  color: #e50914;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.preview-nav-dots {
+  display: flex;
+  gap: 0.6rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.68rem;
+}
+
+.preview-hero-banner {
+  margin: 0.5rem 0;
+}
+
+.preview-pill {
+  display: inline-block;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(229, 9, 20, 0.2);
+  color: #ff6b6b;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  margin-bottom: 0.3rem;
+}
+
+.preview-hero-banner h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.15rem;
+}
+
+.preview-hero-banner p {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0;
+}
+
+.preview-poster-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+}
+
+.poster-tile {
+  height: 52px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.poster-1 {
+  background: linear-gradient(135deg, #e50914, #450a0a);
+}
+.poster-2 {
+  background: linear-gradient(135deg, #1d4ed8, #0f172a);
+}
+.poster-3 {
+  background: linear-gradient(135deg, #b45309, #292524);
+}
+.poster-4 {
+  background: linear-gradient(135deg, #047857, #064e3b);
+}
+
+/* ChatGPT Clone Preview */
+.chatgpt-preview {
+  background: #212121;
+  color: #ececec;
+  flex-direction: row;
+  gap: 0.65rem;
+  padding: 0.75rem;
+}
+
+.chat-sidebar-mini {
+  width: 30%;
+  background: #171717;
+  border-radius: 8px;
+  padding: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.chat-new-btn {
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.3rem 0.45rem;
+  border-radius: 6px;
+}
+
+.chat-history-line {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.chat-history-line.short {
+  width: 68%;
+}
+
+.chat-main-mini {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.chat-bubble {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: #2f2f2f;
+  color: #f8fafc;
+  max-width: 85%;
+}
+
+.chat-bubble.assistant {
+  align-self: flex-start;
+  background: rgba(16, 163, 127, 0.14);
+  border: 1px solid rgba(16, 163, 127, 0.3);
+  color: #d1fae5;
+}
+
+.chat-input-bar {
+  font-size: 0.66rem;
+  color: rgba(255, 255, 255, 0.45);
+  background: #2f2f2f;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+}
+
+/* Evangadi AI-Forum Preview */
+.forum-preview {
+  background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+}
+
+.forum-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forum-brand {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f97316;
+  letter-spacing: 0.04em;
+}
+
+.forum-cta-pill {
+  font-size: 0.64rem;
+  font-weight: 600;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.forum-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+
+.forum-thread-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.55rem;
+}
+
+.thread-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316, #2563eb);
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.forum-thread-item h5 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin: 0 0 0.12rem;
+  color: #f8fafc;
+}
+
+.forum-thread-item span {
+  font-size: 0.62rem;
+  color: #94a3b8;
+}
+
+/* Hover glows for the three new project browser mockups */
+.project-card:hover .browser-mockup.moviedb-theme {
+  transform: rotateX(4deg) rotateY(-3deg) translateZ(10px);
+  border-color: rgba(229, 9, 20, 0.45);
+  box-shadow: 0 20px 45px rgba(229, 9, 20, 0.22);
+}
+
+.project-card:hover .browser-mockup.chatgpt-theme {
+  transform: rotateX(4deg) rotateY(-3deg) translateZ(10px);
+  border-color: rgba(16, 163, 127, 0.45);
+  box-shadow: 0 20px 45px rgba(16, 163, 127, 0.22);
+}
+
+.project-card:hover .browser-mockup.forum-theme {
+  transform: rotateX(4deg) rotateY(-3deg) translateZ(10px);
+  border-color: rgba(249, 115, 22, 0.45);
+  box-shadow: 0 20px 45px rgba(249, 115, 22, 0.22);
+}
+
+/* Extra tech tag pill styles */
+.tag-row span.tag-react {
+  border: 1px solid #61dafb !important;
+  background: rgba(97, 218, 251, 0.1) !important;
+  color: #61dafb !important;
+  font-weight: 600 !important;
+}
+
+.tag-row span.tag-api {
+  border: 1px solid #10a37f !important;
+  background: rgba(16, 163, 127, 0.12) !important;
+  color: #34d399 !important;
+  font-weight: 600 !important;
+}
+
+.tag-row span.tag-node {
+  border: 1px solid #68a063 !important;
+  background: rgba(104, 160, 99, 0.12) !important;
+  color: #86efac !important;
+  font-weight: 600 !important;
+}
+
+.tag-row span.tag-db {
+  border: 1px solid #f97316 !important;
+  background: rgba(249, 115, 22, 0.12) !important;
+  color: #fdba74 !important;
+  font-weight: 600 !important;
+}
