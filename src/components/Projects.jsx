@@ -98,7 +98,7 @@ export default function Projects() {
                         </span>
                       ))}
                     </div>
-                    <div className="project-actions">
+                    <div className="project-actions d-flex flex-wrap gap-2">
                       <a
                         href={project.url}
                         className="btn btn-outline-light"
@@ -107,6 +107,15 @@ export default function Projects() {
                         rel="noopener noreferrer"
                       >
                         Live Demo
+                      </a>
+                      <a
+                        href={project.githubUrl}
+                        className="btn btn-outline-light"
+                        aria-label={`View GitHub repository for ${project.title}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <i className="fa-brands fa-github me-1" /> GitHub Repo
                       </a>
                     </div>
                   </div>
