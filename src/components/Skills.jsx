@@ -37,6 +37,34 @@ const SKILLS = [
     iconClass: "fa-brands fa-react",
     color: "#61DAFB",
   },
+  {
+    name: "Next.js",
+    category: "frontend",
+    categoryLabel: "Frontend",
+    iconClass: "fa-solid fa-bolt",
+    color: "#F8FAFC",
+  },
+  {
+    name: "Vue.js",
+    category: "frontend",
+    categoryLabel: "Frontend",
+    iconClass: "fa-brands fa-vuejs",
+    color: "#42B883",
+  },
+  {
+    name: "Tailwind CSS",
+    category: "frontend",
+    categoryLabel: "Frontend",
+    iconClass: "fa-solid fa-wind",
+    color: "#38BDF8",
+  },
+  {
+    name: "Bootstrap",
+    category: "frontend",
+    categoryLabel: "Frontend",
+    iconClass: "fa-brands fa-bootstrap",
+    color: "#7952B3",
+  },
   // 2. Backend
   {
     name: "Node.js",
@@ -66,6 +94,27 @@ const SKILLS = [
     iconClass: "fa-solid fa-plug",
     color: "#34D399",
   },
+  {
+    name: "TypeScript",
+    category: "backend",
+    categoryLabel: "Backend",
+    iconClass: "fa-solid fa-code",
+    color: "#3178C6",
+  },
+  {
+    name: "Java",
+    category: "backend",
+    categoryLabel: "Backend",
+    iconClass: "fa-brands fa-java",
+    color: "#F89820",
+  },
+  {
+    name: "PHP",
+    category: "backend",
+    categoryLabel: "Backend",
+    iconClass: "fa-brands fa-php",
+    color: "#777BB4",
+  },
   // 3. Database Management
   {
     name: "MySQL",
@@ -73,6 +122,13 @@ const SKILLS = [
     categoryLabel: "Database Management",
     iconClass: "fa-solid fa-database",
     color: "#F29111",
+  },
+  {
+    name: "PostgreSQL",
+    category: "database",
+    categoryLabel: "Database Management",
+    iconClass: "fa-solid fa-database",
+    color: "#336791",
   },
   {
     name: "SQL",
