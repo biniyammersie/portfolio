@@ -166,7 +166,7 @@ export default function About() {
                   </div>
                   <h3>Wollo University</h3>
                   <p>Software Engineering</p>
-                  <span>Second-Year Student · CGPA: 3.73 (Sem: 3.96)</span>
+                  <span>Second-Year Student · CGPA: 3.73</span>
                 </div>
               </div>
               <div className="col-md-5" data-aos="fade-left" data-aos-delay="200">

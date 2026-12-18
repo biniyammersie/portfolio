@@ -65,10 +65,9 @@ export default function ResumeModal({ isOpen, onClose }) {
             <h3>Summary</h3>
             <p>
               AI-Powered Full-Stack Developer and Software Engineering student at Wollo
-              University (Cumulative GPA: 3.73, Semester GPA: 3.96). Experienced in
-              building full-stack web applications with React.js, Next.js, Vue.js,
-              Node.js, Express.js, MySQL, PostgreSQL, REST APIs, and Google Gemini AI
-              integration.
+              University (CGPA: 3.73). Experienced in building full-stack web applications
+              with React.js, Next.js, Vue.js, Node.js, Express.js, MySQL, PostgreSQL, REST
+              APIs, and Google Gemini AI integration.
             </p>
           </section>
 
@@ -80,9 +79,8 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <span>Second-Year Student</span>
               </div>
               <p>
-                B.Sc. in Software Engineering · Cumulative GPA: 3.73 · Semester GPA: 3.96
-                (Data Structures &amp; Algorithms A+, OOP A, Operating Systems A, Advanced
-                Database Systems A)
+                B.Sc. in Software Engineering · CGPA: 3.73 (Data Structures &amp;
+                Algorithms A+, OOP A, Operating Systems A, Advanced Database Systems A)
               </p>
             </div>
             <div className="resume-item">
@@ -98,9 +96,8 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <span>Second-Year Student</span>
               </div>
               <p>
-                B.A. in Business Management · Cumulative GPA: 4.00 / 4.00 (Systems
-                Analysis &amp; Design A, Fundamentals of Information System A,
-                Managerial Economics A+)
+                B.A. in Business Management · CGPA: 4.00 (Systems Analysis &amp; Design A,
+                Fundamentals of Information System A, Managerial Economics A+)
               </p>
             </div>
           </section>
