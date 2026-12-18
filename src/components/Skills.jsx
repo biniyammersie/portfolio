@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import SkillIcon from "./SkillIcon";
 
 const SKILL_GROUPS = [
   { id: "frontend", label: "Frontend" },
@@ -10,6 +11,7 @@ const SKILL_GROUPS = [
 const SKILLS = [
   // 1. Frontend
   {
+    id: "html5",
     name: "HTML5",
     category: "frontend",
     categoryLabel: "Frontend",
@@ -17,6 +19,7 @@ const SKILLS = [
     color: "#E34F26",
   },
   {
+    id: "css3",
     name: "CSS3",
     category: "frontend",
     categoryLabel: "Frontend",
@@ -24,6 +27,7 @@ const SKILLS = [
     color: "#1572B6",
   },
   {
+    id: "javascript",
     name: "JavaScript (ES6+)",
     category: "frontend",
     categoryLabel: "Frontend",
@@ -31,6 +35,7 @@ const SKILLS = [
     color: "#F7DF1E",
   },
   {
+    id: "react",
     name: "React.js (Vite)",
     category: "frontend",
     categoryLabel: "Frontend",
@@ -38,13 +43,15 @@ const SKILLS = [
     color: "#61DAFB",
   },
   {
+    id: "nextjs",
     name: "Next.js",
     category: "frontend",
     categoryLabel: "Frontend",
-    iconClass: "fa-solid fa-bolt",
-    color: "#F8FAFC",
+    iconClass: "fa-solid fa-n",
+    color: "#FFFFFF",
   },
   {
+    id: "vuejs",
     name: "Vue.js",
     category: "frontend",
     categoryLabel: "Frontend",
@@ -52,6 +59,7 @@ const SKILLS = [
     color: "#42B883",
   },
   {
+    id: "tailwind",
     name: "Tailwind CSS",
     category: "frontend",
     categoryLabel: "Frontend",
@@ -59,6 +67,7 @@ const SKILLS = [
     color: "#38BDF8",
   },
   {
+    id: "bootstrap",
     name: "Bootstrap",
     category: "frontend",
     categoryLabel: "Frontend",
@@ -67,20 +76,23 @@ const SKILLS = [
   },
   // 2. Backend
   {
+    id: "nodejs",
     name: "Node.js",
     category: "backend",
     categoryLabel: "Backend",
     iconClass: "fa-brands fa-node-js",
-    color: "#68A063",
+    color: "#5FA04E",
   },
   {
+    id: "express",
     name: "Express.js",
     category: "backend",
     categoryLabel: "Backend",
     iconClass: "fa-solid fa-server",
-    color: "#CBD5E1",
+    color: "#E2E8F0",
   },
   {
+    id: "rest-api",
     name: "RESTful API",
     category: "backend",
     categoryLabel: "Backend",
@@ -88,6 +100,7 @@ const SKILLS = [
     color: "#38BDF8",
   },
   {
+    id: "api-integration",
     name: "API Integration",
     category: "backend",
     categoryLabel: "Backend",
@@ -95,6 +108,7 @@ const SKILLS = [
     color: "#34D399",
   },
   {
+    id: "typescript",
     name: "TypeScript",
     category: "backend",
     categoryLabel: "Backend",
@@ -102,6 +116,7 @@ const SKILLS = [
     color: "#3178C6",
   },
   {
+    id: "java",
     name: "Java",
     category: "backend",
     categoryLabel: "Backend",
@@ -109,6 +124,7 @@ const SKILLS = [
     color: "#F89820",
   },
   {
+    id: "php",
     name: "PHP",
     category: "backend",
     categoryLabel: "Backend",
@@ -117,13 +133,15 @@ const SKILLS = [
   },
   // 3. Database Management
   {
+    id: "mysql",
     name: "MySQL",
     category: "database",
     categoryLabel: "Database Management",
     iconClass: "fa-solid fa-database",
-    color: "#F29111",
+    color: "#00758F",
   },
   {
+    id: "postgresql",
     name: "PostgreSQL",
     category: "database",
     categoryLabel: "Database Management",
@@ -131,6 +149,7 @@ const SKILLS = [
     color: "#336791",
   },
   {
+    id: "sql",
     name: "SQL",
     category: "database",
     categoryLabel: "Database Management",
@@ -138,6 +157,7 @@ const SKILLS = [
     color: "#FB923C",
   },
   {
+    id: "mamp",
     name: "MAMP",
     category: "database",
     categoryLabel: "Database Management",
@@ -146,13 +166,15 @@ const SKILLS = [
   },
   // 4. AI Integration
   {
+    id: "gemini",
     name: "Gemini API",
     category: "ai",
     categoryLabel: "AI Integration",
     iconClass: "fa-solid fa-wand-magic-sparkles",
-    color: "#C084FC",
+    color: "#4285F4",
   },
   {
+    id: "generative-ai",
     name: "Generative AI",
     category: "ai",
     categoryLabel: "AI Integration",
@@ -160,6 +182,7 @@ const SKILLS = [
     color: "#A855F7",
   },
   {
+    id: "ai-chatbots",
     name: "AI Chatbots",
     category: "ai",
     categoryLabel: "AI Integration",
@@ -167,6 +190,7 @@ const SKILLS = [
     color: "#2DD4BF",
   },
   {
+    id: "prompt-engineering",
     name: "Prompt Engineering",
     category: "ai",
     categoryLabel: "AI Integration",
@@ -310,10 +334,13 @@ export default function Skills() {
             <article
               key={skill.name}
               className="skill-badge-card iconic-skill-card"
-              style={{ "--skill-accent": skill.color }}
             >
-              <div className="skill-badge-circle iconic-skill-circle">
-                <i className={skill.iconClass} />
+              <div className="iconic-skill-circle">
+                <SkillIcon
+                  id={skill.id}
+                  iconClass={skill.iconClass}
+                  color={skill.color}
+                />
               </div>
               <h3 className="skill-badge-name">{skill.name}</h3>
               <span className="skill-badge-label">{skill.categoryLabel}</span>

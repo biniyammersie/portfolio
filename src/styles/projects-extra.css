@@ -178,29 +178,25 @@
 }
 
 .iconic-skill-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--skill-accent, #38bdf8) !important;
-  box-shadow: 0 18px 36px color-mix(in srgb, var(--skill-accent, #38bdf8) 24%, transparent);
+  transform: translateY(-6px);
+  border-color: rgba(148, 163, 184, 0.35) !important;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
 }
 
 .iconic-skill-circle {
-  width: 72px !important;
-  height: 72px !important;
-  border-radius: 50%;
+  width: 64px !important;
+  height: 64px !important;
   display: grid;
   place-items: center;
-  font-size: 2rem !important;
-  color: var(--skill-accent, #38bdf8) !important;
-  background: color-mix(in srgb, var(--skill-accent, #38bdf8) 14%, #0f172a) !important;
-  border: 1.5px solid color-mix(in srgb, var(--skill-accent, #38bdf8) 45%, transparent) !important;
-  box-shadow: 0 0 22px color-mix(in srgb, var(--skill-accent, #38bdf8) 22%, transparent);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   margin-bottom: 0.35rem !important;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
 .iconic-skill-card:hover .iconic-skill-circle {
   transform: scale(1.1);
-  box-shadow: 0 0 28px color-mix(in srgb, var(--skill-accent, #38bdf8) 42%, transparent);
 }
 
 .iconic-skill-card .skill-badge-name {
