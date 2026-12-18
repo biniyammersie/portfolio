@@ -887,3 +887,12 @@
     color: #0f172a !important;
   }
 }
+
+/* Extra breathing room between Wollo/Alpha logos and text */
+.edu-card .edu-icon-wrap {
+  margin-bottom: 1.25rem !important;
+}
+
+.edu-card h3 {
+  margin-bottom: 0.45rem !important;
+}
