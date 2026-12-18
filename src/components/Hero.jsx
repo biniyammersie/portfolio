@@ -6,7 +6,7 @@ const HERO_WORDS = [
   "AI & Web Engineer",
 ];
 
-export default function Hero() {
+export default function Hero({ onOpenResume }) {
   const typingText = useTypewriter(HERO_WORDS, {
     typeSpeed: 90,
     deleteSpeed: 60,
@@ -42,13 +42,26 @@ export default function Hero() {
             <p className="hero-description">
               Building AI-powered full-stack web applications that turn complex problems into fast, intuitive experiences.
             </p>
-            <a
-              href="#projects"
-              className="btn btn-primary btn-hero"
-              onClick={handleRipple}
-            >
-              <span>View My Projects</span>
-            </a>
+            <div className="d-flex flex-wrap align-items-center gap-3">
+              <a
+                href="#projects"
+                className="btn btn-primary btn-hero"
+                onClick={handleRipple}
+              >
+                <span>View My Projects</span>
+              </a>
+              <button
+                type="button"
+                className="btn btn-outline-light btn-hero-secondary"
+                onClick={(event) => {
+                  handleRipple(event);
+                  onOpenResume?.();
+                }}
+              >
+                <i className="fa-solid fa-file-lines me-2" />
+                <span>View Resume</span>
+              </button>
+            </div>
             <div className="social-stack" aria-label="Social profiles">
               <a
                 href="https://github.com/biniyammersie"

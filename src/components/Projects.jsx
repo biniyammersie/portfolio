@@ -137,14 +137,14 @@ export default function Projects() {
               />
             ))}
           </div>
-          <div
+          <button
+            type="button"
             className="swiper-button-prev projects-prev-btn"
-            role="button"
             aria-label="Previous project"
           />
-          <div
+          <button
+            type="button"
             className="swiper-button-next projects-next-btn"
-            role="button"
             aria-label="Next project"
           />
         </div>

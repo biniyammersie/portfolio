@@ -70,10 +70,11 @@ export default function Footer() {
           </div>
 
           <div className="col-lg-3 col-sm-6">
-            <h4 className="footer-heading">Our Services</h4>
+            <h4 className="footer-heading">Services</h4>
             <ul className="footer-list">
-              <li>Web Design</li>
-              <li>Product Management</li>
+              <li>Full-Stack Development</li>
+              <li>AI Integration &amp; Chatbots</li>
+              <li>UI/UX Design</li>
             </ul>
           </div>
 
@@ -82,8 +83,10 @@ export default function Footer() {
             <p className="footer-contact-line footer-address-animated">
               <i className="fa-solid fa-location-dot location-animated-icon" /> Ethiopia
             </p>
-            <p className="footer-contact-line">Open Hours: Monday - Friday</p>
-            <p className="footer-contact-line">24/7</p>
+            <p className="footer-contact-line">
+              Available for Full-Time &amp; Freelance
+            </p>
+            <p className="footer-contact-line">Remote &amp; On-site</p>
             <p className="footer-contact-strong">
               <strong>Phone:</strong> 0973109161
             </p>
