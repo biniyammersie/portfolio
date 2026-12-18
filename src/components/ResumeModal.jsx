@@ -94,10 +94,14 @@ export default function ResumeModal({ isOpen, onClose }) {
             </div>
             <div className="resume-item">
               <div className="resume-item-head">
-                <strong>Alpha College</strong>
+                <strong>Alpha University College</strong>
                 <span>Second-Year Student</span>
               </div>
-              <p>Business Management</p>
+              <p>
+                B.A. in Business Management · Cumulative GPA: 4.00 / 4.00 (Systems
+                Analysis &amp; Design A, Fundamentals of Information System A,
+                Managerial Economics A+)
+              </p>
             </div>
           </section>
 

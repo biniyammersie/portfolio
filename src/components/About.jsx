@@ -181,7 +181,7 @@ export default function About() {
                   </div>
                   <h3>Alpha College</h3>
                   <p>Business Management</p>
-                  <span>Second-Year Student</span>
+                  <span>Second-Year Student · CGPA: 4.00</span>
                 </div>
               </div>
             </div>
