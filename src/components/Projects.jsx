@@ -1,8 +1,15 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { projects } from "../data/projects";
+
+const LOOPED_PROJECTS = [
+  ...projects.map((p) => ({ ...p, loopKey: `${p.id}-a` })),
+  ...projects.map((p) => ({ ...p, loopKey: `${p.id}-b` })),
+];
 
 export default function Projects() {
   const swiperContainerRef = useRef(null);
+  const swiperRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     if (typeof window.Swiper === "undefined" || !swiperContainerRef.current) {
@@ -15,6 +22,7 @@ export default function Projects() {
       centeredSlides: true,
       slidesPerView: "auto",
       loop: true,
+      loopAdditionalSlides: 2,
       autoplay: {
         delay: 5000,
         disableOnInteraction: false,
@@ -26,20 +34,28 @@ export default function Projects() {
         modifier: 1.5,
         slideShadows: false,
       },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-      },
       navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
+        nextEl: ".projects-next-btn",
+        prevEl: ".projects-prev-btn",
+      },
+      on: {
+        slideChange(swiper) {
+          setActiveIndex(swiper.realIndex % projects.length);
+        },
       },
     });
 
+    swiperRef.current = swiperInstance;
+
     return () => {
+      swiperRef.current = null;
       swiperInstance.destroy(true, true);
     };
   }, []);
+
+  const handleDotClick = (index) => {
+    swiperRef.current?.slideToLoop(index);
+  };
 
   return (
     <section id="projects" className="section projects-section">
@@ -51,8 +67,8 @@ export default function Projects() {
 
         <div className="swiper projects-swiper" data-aos="fade-up" ref={swiperContainerRef}>
           <div className="swiper-wrapper">
-            {projects.map((project) => (
-              <div className="swiper-slide" key={project.id}>
+            {LOOPED_PROJECTS.map((project) => (
+              <div className="swiper-slide" key={project.loopKey}>
                 <article className="project-card featured-project">
                   <div className={`project-image browser-mockup ${project.themeClass}`}>
                     <div className="browser-header">
@@ -99,9 +115,29 @@ export default function Projects() {
             ))}
           </div>
 
-          <div className="swiper-pagination" />
-          <div className="swiper-button-prev" />
-          <div className="swiper-button-next" />
+          <div className="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal">
+            {projects.map((project, index) => (
+              <button
+                type="button"
+                key={project.id}
+                aria-label={`Go to ${project.title}`}
+                className={`swiper-pagination-bullet${
+                  activeIndex === index ? " swiper-pagination-bullet-active" : ""
+                }`}
+                onClick={() => handleDotClick(index)}
+              />
+            ))}
+          </div>
+          <div
+            className="swiper-button-prev projects-prev-btn"
+            role="button"
+            aria-label="Previous project"
+          />
+          <div
+            className="swiper-button-next projects-next-btn"
+            role="button"
+            aria-label="Next project"
+          />
         </div>
       </div>
     </section>
