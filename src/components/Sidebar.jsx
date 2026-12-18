@@ -51,7 +51,7 @@ export default function Sidebar({
         className={`site-sidebar${isMobileOpen ? " active" : ""}`}
         id="siteSidebar"
       >
-        <div className="sidebar-controls d-none d-lg-flex justify-content-end align-items-center px-3 pt-3">
+        <div className="sidebar-controls d-none d-lg-flex justify-content-end align-items-center">
           <button
             type="button"
             className="control-btn"
@@ -109,7 +109,7 @@ export default function Sidebar({
           </ul>
         </nav>
 
-        <div className="sidebar-footer pt-3">
+        <div className="sidebar-footer">
           <div className="sidebar-socials-horizontal">
             <a
               href="https://github.com/biniyammersie"

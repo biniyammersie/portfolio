@@ -621,3 +621,26 @@
   border: 2px solid rgba(56, 189, 248, 0.35);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
+
+/* Equal Top & Bottom Free Space in Sidebar */
+@media (min-width: 992px) {
+  .site-sidebar {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.25rem !important;
+  }
+
+  .sidebar-controls {
+    padding: 0 0 0.5rem !important;
+  }
+
+  .sidebar-profile {
+    margin-bottom: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  .sidebar-footer {
+    margin-top: auto !important;
+    padding-top: 1.25rem !important;
+    padding-bottom: 0 !important;
+  }
+}
