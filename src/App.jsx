@@ -12,9 +12,6 @@ export default function App() {
     () => localStorage.getItem("sidebar-collapsed") === "true"
   );
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
-  const [isLightMode, setIsLightMode] = useState(
-    () => localStorage.getItem("theme-light") === "true"
-  );
   const [activeSection, setActiveSection] = useState("home");
   const [scrollProgress, setScrollProgress] = useState(0);
   const cursorGlowRef = useRef(null);
@@ -25,9 +22,9 @@ export default function App() {
   }, [isSidebarCollapsed]);
 
   useEffect(() => {
-    document.body.classList.toggle("light-mode", isLightMode);
-    localStorage.setItem("theme-light", String(isLightMode));
-  }, [isLightMode]);
+    document.body.classList.remove("light-mode");
+    localStorage.removeItem("theme-light");
+  }, []);
 
   useEffect(() => {
     if (typeof window.AOS !== "undefined") {
@@ -106,8 +103,6 @@ export default function App() {
         isMobileOpen={isMobileSidebarOpen}
         onOpenMobile={() => setIsMobileSidebarOpen(true)}
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
-        isLightMode={isLightMode}
-        onToggleTheme={() => setIsLightMode((prev) => !prev)}
       />
 
       <main>

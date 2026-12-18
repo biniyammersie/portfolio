@@ -17,8 +17,6 @@ export default function Sidebar({
   isMobileOpen,
   onOpenMobile,
   onCloseMobile,
-  isLightMode,
-  onToggleTheme,
 }) {
   const sidebarTyping = useTypewriter(SIDEBAR_WORDS, {
     typeSpeed: 80,
@@ -31,15 +29,6 @@ export default function Sidebar({
       <div className="mobile-header d-lg-none">
         <span className="navbar-brand">Biniyam</span>
         <div className="d-flex align-items-center gap-3">
-          <button
-            type="button"
-            className="control-btn-mobile"
-            id="themeToggleBtnMobile"
-            aria-label="Toggle color theme"
-            onClick={onToggleTheme}
-          >
-            <i className={isLightMode ? "fa-solid fa-sun" : "fa-solid fa-moon"} />
-          </button>
           <button
             type="button"
             className="sidebar-toggle"
@@ -59,17 +48,7 @@ export default function Sidebar({
         className={`site-sidebar${isMobileOpen ? " active" : ""}`}
         id="siteSidebar"
       >
-        <div className="sidebar-controls d-none d-lg-flex justify-content-between align-items-center px-3 pt-3">
-          <button
-            type="button"
-            className="control-btn"
-            id="themeToggleBtn"
-            aria-label="Toggle color theme"
-            title={isLightMode ? "Switch to dark mode" : "Switch to light mode"}
-            onClick={onToggleTheme}
-          >
-            <i className={isLightMode ? "fa-solid fa-sun" : "fa-solid fa-moon"} />
-          </button>
+        <div className="sidebar-controls d-none d-lg-flex justify-content-end align-items-center px-3 pt-3">
           <button
             type="button"
             className="control-btn"
