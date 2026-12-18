@@ -94,7 +94,7 @@ export default function Contact() {
                 data-aos="fade-up"
                 data-aos-delay="100"
               >
-                <div className="contact-card-icon">
+                <div className="contact-card-icon location-icon">
                   <i className="fa-solid fa-location-dot" />
                 </div>
                 <div className="contact-card-info">
@@ -109,7 +109,7 @@ export default function Contact() {
                 data-aos-delay="150"
               >
                 <a href="tel:+251973109161" className="contact-card-link-wrapper">
-                  <div className="contact-card-icon">
+                  <div className="contact-card-icon phone-icon">
                     <i className="fa-solid fa-phone" />
                   </div>
                   <div className="contact-card-info">
@@ -124,7 +124,7 @@ export default function Contact() {
                 data-aos="fade-up"
                 data-aos-delay="200"
               >
-                <div className="contact-card-icon">
+                <div className="contact-card-icon email-icon">
                   <i className="fa-solid fa-envelope" />
                 </div>
                 <div className="contact-card-info">
@@ -141,7 +141,13 @@ export default function Contact() {
                       title="Copy to clipboard"
                       onClick={handleCopyEmail}
                     >
-                      <i className="fa-regular fa-copy" />
+                      <i
+                        className={
+                          copied
+                            ? "fa-solid fa-check text-success"
+                            : "fa-regular fa-copy"
+                        }
+                      />
                       <span className="tooltip-text">
                         {copied ? "Copied!" : "Copy"}
                       </span>
@@ -161,7 +167,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="contact-card-link-wrapper"
                 >
-                  <div className="contact-card-icon">
+                  <div className="contact-card-icon telegram-icon">
                     <i className="fa-brands fa-telegram" />
                   </div>
                   <div className="contact-card-info">

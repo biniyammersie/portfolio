@@ -42,13 +42,14 @@ export default function Hero({ onOpenResume }) {
             <p className="hero-description">
               Building AI-powered full-stack web applications that turn complex problems into fast, intuitive experiences.
             </p>
-            <div className="d-flex flex-wrap align-items-center gap-3">
+            <div className="hero-cta-row d-flex flex-wrap align-items-center gap-3">
               <a
                 href="#projects"
                 className="btn btn-primary btn-hero"
                 onClick={handleRipple}
               >
                 <span>View My Projects</span>
+                <i className="fa-solid fa-arrow-right ms-2" />
               </a>
               <button
                 type="button"
@@ -58,7 +59,7 @@ export default function Hero({ onOpenResume }) {
                   onOpenResume?.();
                 }}
               >
-                <i className="fa-solid fa-file-lines me-2" />
+                <i className="fa-regular fa-file-lines me-2" />
                 <span>View Resume</span>
               </button>
             </div>

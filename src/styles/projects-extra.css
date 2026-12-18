@@ -281,61 +281,56 @@
   gap: 1rem !important;
 }
 
+.sidebar-socials-horizontal a.social-icon {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+}
+
 .sidebar-socials-horizontal a.social-icon.github {
   color: #f8fafc !important;
-  background: rgba(248, 250, 252, 0.08);
-  border-color: rgba(248, 250, 252, 0.2);
 }
 
 .sidebar-socials-horizontal a.social-icon.linkedin {
   color: #0a66c2 !important;
-  background: rgba(10, 102, 194, 0.12);
-  border-color: rgba(10, 102, 194, 0.35);
 }
 
 .sidebar-socials-horizontal a.social-icon.telegram {
   color: #26a5e4 !important;
-  background: rgba(38, 165, 228, 0.12);
-  border-color: rgba(38, 165, 228, 0.35);
 }
 
 .sidebar-socials-horizontal a.social-icon.email {
   color: #ea4335 !important;
-  background: rgba(234, 67, 53, 0.12);
-  border-color: rgba(234, 67, 53, 0.35);
 }
 
 .sidebar-socials-horizontal a.social-icon:hover {
-  transform: translateY(-3px) scale(1.08) !important;
+  transform: translateY(-2px) !important;
   text-shadow: none !important;
+  box-shadow: none !important;
 }
 
 .sidebar-socials-horizontal a.social-icon.github:hover {
   color: #ffffff !important;
-  background: rgba(248, 250, 252, 0.18) !important;
-  border-color: rgba(248, 250, 252, 0.5) !important;
-  box-shadow: 0 6px 16px rgba(248, 250, 252, 0.18) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
 }
 
 .sidebar-socials-horizontal a.social-icon.linkedin:hover {
-  color: #ffffff !important;
-  background: #0a66c2 !important;
-  border-color: #0a66c2 !important;
-  box-shadow: 0 6px 16px rgba(10, 102, 194, 0.4) !important;
+  color: #0a66c2 !important;
+  background: rgba(10, 102, 194, 0.14) !important;
+  border-color: rgba(10, 102, 194, 0.4) !important;
 }
 
 .sidebar-socials-horizontal a.social-icon.telegram:hover {
-  color: #ffffff !important;
-  background: #26a5e4 !important;
-  border-color: #26a5e4 !important;
-  box-shadow: 0 6px 16px rgba(38, 165, 228, 0.4) !important;
+  color: #26a5e4 !important;
+  background: rgba(38, 165, 228, 0.14) !important;
+  border-color: rgba(38, 165, 228, 0.4) !important;
 }
 
 .sidebar-socials-horizontal a.social-icon.email:hover {
-  color: #ffffff !important;
-  background: #ea4335 !important;
-  border-color: #ea4335 !important;
-  box-shadow: 0 6px 16px rgba(234, 67, 53, 0.4) !important;
+  color: #ea4335 !important;
+  background: rgba(234, 67, 53, 0.14) !important;
+  border-color: rgba(234, 67, 53, 0.4) !important;
 }
 
 /* Keep square logo centered without cropping in MovieDB browser mockup */
@@ -344,6 +339,78 @@
 }
 .browser-mockup.moviedb-theme .browser-body img {
   object-fit: contain;
+}
+
+/* Align Hero CTA buttons and keep all button icons natural */
+.hero-cta-row {
+  margin-bottom: 1.4rem;
+}
+
+.hero-cta-row .btn-hero {
+  margin-bottom: 0;
+}
+
+.social-badge:hover {
+  box-shadow: none !important;
+}
+
+.social-badge.linkedin i,
+.footer-social-links a.linkedin i {
+  color: #0a66c2 !important;
+}
+
+.social-badge.instagram i,
+.footer-social-links a.instagram i {
+  color: #e4405f !important;
+}
+
+/* Remove artificial blurred glow dots behind About feature icons */
+.feature-icon::before {
+  display: none !important;
+}
+
+/* Natural per-platform colors for Contact icons without spin/gradient */
+.contact-card-icon.location-icon {
+  color: #ef4444 !important;
+}
+.contact-card-icon.phone-icon {
+  color: #22c55e !important;
+}
+.contact-card-icon.email-icon {
+  color: #ea4335 !important;
+}
+.contact-card-icon.telegram-icon {
+  color: #26a5e4 !important;
+}
+
+.contact-detail-card:hover .contact-card-icon {
+  transform: scale(1.06) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: inherit;
+}
+.contact-detail-card:hover .contact-card-icon.location-icon {
+  color: #ef4444 !important;
+}
+.contact-detail-card:hover .contact-card-icon.phone-icon {
+  color: #22c55e !important;
+}
+.contact-detail-card:hover .contact-card-icon.email-icon {
+  color: #ea4335 !important;
+}
+.contact-detail-card:hover .contact-card-icon.telegram-icon {
+  color: #26a5e4 !important;
+}
+
+.back-to-top {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+.back-to-top:hover {
+  background: rgba(56, 189, 248, 0.16) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  box-shadow: none !important;
 }
 
 /* Secondary Hero Resume Button */

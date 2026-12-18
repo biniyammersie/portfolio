@@ -106,7 +106,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Live Demo
+                        <i className="fa-solid fa-arrow-up-right-from-square me-1" /> Live Demo
                       </a>
                       <a
                         href={project.githubUrl}
