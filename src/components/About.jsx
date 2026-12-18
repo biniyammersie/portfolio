@@ -81,37 +81,60 @@ export default function About() {
         <div className="row align-items-center gy-5">
           <div className="col-lg-12" data-aos="fade-left">
             <p className="section-tag">About Me</p>
-            <h2 className="section-title">Crafting thoughtful digital experiences.</h2>
+            <h2 className="section-title">
+              Building intelligent digital experiences through code and innovation.
+            </h2>
 
             <div className="about-content-flex">
               <div className="about-main-text">
                 <p className="about-text">
-                  I chose software engineering because it is the perfect intersection of
-                  creative problem-solving and tangible creation. There is an incredibly
-                  rewarding feeling in taking an abstract idea, breaking it down into
-                  logical puzzles, and writing clean code that transforms it into
-                  functional, user-centric web experiences.
+                  I am an <strong>AI-Powered Full-Stack Developer</strong> and Software
+                  Engineering student at Wollo University, passionate about building modern,
+                  intelligent, and user-centered digital solutions.
                 </p>
                 <p className="about-text">
-                  I am passionate about Front-End Development, Artificial Intelligence,
-                  Web Development, Problem Solving, and Learning Modern Technologies.
+                  I specialize in developing full-stack web applications by combining
+                  frontend technologies, backend development, database management, and
+                  Artificial Intelligence. My technical experience includes HTML, CSS,
+                  JavaScript, React.js, Node.js, Express.js, MySQL, REST APIs, and AI
+                  integration using Google Gemini API.
+                </p>
+                <p className="about-text">
+                  I completed the{" "}
+                  <strong>
+                    AI-Powered Full-Stack Application Development program at Evangadi Tech
+                  </strong>
+                  , where I gained practical experience through hands-on exercises,
+                  collaborative development, and real-world project building.
+                </p>
+                <p className="about-text">
+                  I enjoy transforming ideas into functional applications, solving complex
+                  problems, exploring emerging technologies, and continuously improving my
+                  development skills. I am particularly interested in using AI and software
+                  engineering to create meaningful solutions that address real-world
+                  challenges and make technology more accessible.
                 </p>
               </div>
 
               <div className="about-side-cards">
                 <div className="about-pill">
-                  <h3>Career Goal</h3>
+                  <h3>Career Goals</h3>
                   <p>
-                    Become a professional Full-Stack Developer, Software Engineer, and AI
-                    Engineer.
+                    To grow as a professional Full-Stack Developer, Software Engineer, and
+                    AI Engineer by building advanced AI-powered applications, scalable
+                    systems, and innovative solutions that make a meaningful impact.
                   </p>
                 </div>
                 <div className="about-pill">
                   <h3>Strengths</h3>
-                  <p>
-                    Fast learner, self-motivated, detail-oriented, and enjoy building
-                    real-world projects.
-                  </p>
+                  <ul className="about-strengths-list">
+                    <li>Strong problem-solving and analytical thinking.</li>
+                    <li>Fast learner with a passion for continuous improvement.</li>
+                    <li>Self-motivated, disciplined, and detail-oriented.</li>
+                    <li>Passionate about clean, maintainable, and efficient code.</li>
+                    <li>Enjoy collaborating with others and building real-world projects.</li>
+                    <li>Adaptable and enthusiastic about modern technologies.</li>
+                  </ul>
                 </div>
               </div>
             </div>
