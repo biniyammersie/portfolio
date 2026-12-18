@@ -1,72 +1,121 @@
 import { useEffect, useRef, useState } from "react";
 
-const SKILL_CATEGORIES = [
+const SKILL_GROUPS = [
+  { id: "frontend", label: "Frontend" },
+  { id: "backend", label: "Backend" },
+  { id: "database", label: "Database Management" },
+  { id: "ai", label: "AI Integration" },
+];
+
+const SKILLS = [
+  // 1. Frontend
   {
-    id: "frontend",
-    shortLabel: "Frontend",
-    title: "Frontend Development",
-    subtitle: "Frontend Technologies",
-    iconClass: "fa-solid fa-laptop-code",
-    accentClass: "frontend-cat",
-    items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js (Vite)"],
+    name: "HTML5",
+    category: "frontend",
+    categoryLabel: "Frontend",
+    iconClass: "fa-brands fa-html5",
+    color: "#E34F26",
   },
   {
-    id: "backend",
-    shortLabel: "Backend",
-    title: "Backend Development",
-    subtitle: "Backend Technologies",
+    name: "CSS3",
+    category: "frontend",
+    categoryLabel: "Frontend",
+    iconClass: "fa-brands fa-css3-alt",
+    color: "#1572B6",
+  },
+  {
+    name: "JavaScript (ES6+)",
+    category: "frontend",
+    categoryLabel: "Frontend",
+    iconClass: "fa-brands fa-js",
+    color: "#F7DF1E",
+  },
+  {
+    name: "React.js (Vite)",
+    category: "frontend",
+    categoryLabel: "Frontend",
+    iconClass: "fa-brands fa-react",
+    color: "#61DAFB",
+  },
+  // 2. Backend
+  {
+    name: "Node.js",
+    category: "backend",
+    categoryLabel: "Backend",
+    iconClass: "fa-brands fa-node-js",
+    color: "#68A063",
+  },
+  {
+    name: "Express.js",
+    category: "backend",
+    categoryLabel: "Backend",
     iconClass: "fa-solid fa-server",
-    accentClass: "backend-cat",
-    items: [
-      "Node.js",
-      "Express.js",
-      "RESTful API Development",
-      "API Integration",
-    ],
+    color: "#CBD5E1",
   },
   {
-    id: "database",
-    shortLabel: "Database",
-    title: "Database Management",
-    subtitle: "Database Technologies",
+    name: "RESTful API",
+    category: "backend",
+    categoryLabel: "Backend",
+    iconClass: "fa-solid fa-network-wired",
+    color: "#38BDF8",
+  },
+  {
+    name: "API Integration",
+    category: "backend",
+    categoryLabel: "Backend",
+    iconClass: "fa-solid fa-plug",
+    color: "#34D399",
+  },
+  // 3. Database Management
+  {
+    name: "MySQL",
+    category: "database",
+    categoryLabel: "Database Management",
     iconClass: "fa-solid fa-database",
-    accentClass: "database-cat",
-    items: ["MySQL", "SQL"],
+    color: "#F29111",
   },
   {
-    id: "ai",
-    shortLabel: "AI Integration",
-    title: "Artificial Intelligence & AI Integration",
-    subtitle: "AI Technologies",
+    name: "SQL",
+    category: "database",
+    categoryLabel: "Database Management",
+    iconClass: "fa-solid fa-table",
+    color: "#FB923C",
+  },
+  {
+    name: "MAMP",
+    category: "database",
+    categoryLabel: "Database Management",
+    iconClass: "fa-solid fa-layer-group",
+    color: "#FBBF24",
+  },
+  // 4. AI Integration
+  {
+    name: "Gemini API",
+    category: "ai",
+    categoryLabel: "AI Integration",
+    iconClass: "fa-solid fa-wand-magic-sparkles",
+    color: "#C084FC",
+  },
+  {
+    name: "Generative AI",
+    category: "ai",
+    categoryLabel: "AI Integration",
     iconClass: "fa-solid fa-brain",
-    accentClass: "ai-cat",
-    items: [
-      "AI-Powered Application Development",
-      "Google Gemini API",
-      "Generative AI Integration",
-      "AI Chatbot Development",
-      "AI Text Analysis",
-      "AI-Powered Answer Evaluation",
-      "Prompt Engineering",
-      "AI Features Integration",
-    ],
+    color: "#A855F7",
   },
   {
-    id: "tools",
-    shortLabel: "Tools",
-    title: "Development Tools & Platforms",
-    subtitle: "Workflow & Build Tools",
-    iconClass: "fa-solid fa-toolbox",
-    accentClass: "tools-cat",
-    items: [
-      "Git",
-      "GitHub",
-      "Git Bash",
-      "Visual Studio Code",
-      "Postman",
-      "npm",
-      "Vite",
-    ],
+    name: "AI Chatbots",
+    category: "ai",
+    categoryLabel: "AI Integration",
+    iconClass: "fa-solid fa-robot",
+    color: "#2DD4BF",
+  },
+  {
+    name: "Prompt Engineering",
+    category: "ai",
+    categoryLabel: "AI Integration",
+    iconClass: "fa-solid fa-terminal",
+    color: "#818CF8",
   },
 ];
 
@@ -77,10 +126,10 @@ export default function Skills() {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
-  const visibleCategories =
+  const visibleSkills =
     selectedCategory === "all"
-      ? SKILL_CATEGORIES
-      : SKILL_CATEGORIES.filter((cat) => cat.id === selectedCategory);
+      ? SKILLS
+      : SKILLS.filter((skill) => skill.category === selectedCategory);
 
   const updateScrollButtons = () => {
     const el = trackRef.current;
@@ -95,10 +144,10 @@ export default function Skills() {
     return () => window.removeEventListener("resize", updateScrollButtons);
   }, [selectedCategory]);
 
-  const scrollByCard = (direction) => {
+  const scrollByCards = (direction) => {
     const el = trackRef.current;
     if (!el) return;
-    const step = Math.min(el.clientWidth * 0.8, 390);
+    const step = Math.min(el.clientWidth * 0.75, 420);
     el.scrollBy({ left: direction * step, behavior: "smooth" });
   };
 
@@ -123,16 +172,13 @@ export default function Skills() {
   };
 
   const stopDragging = () => {
-    const el = trackRef.current;
     dragStateRef.current.isDragging = false;
-    el?.classList.remove("is-dragging");
+    trackRef.current?.classList.remove("is-dragging");
   };
 
   const handleSelectCategory = (id) => {
     setSelectedCategory(id);
-    if (trackRef.current) {
-      trackRef.current.scrollTo({ left: 0, behavior: "smooth" });
-    }
+    trackRef.current?.scrollTo({ left: 0, behavior: "smooth" });
   };
 
   return (
@@ -142,12 +188,12 @@ export default function Skills() {
           <p className="section-tag">Skills</p>
           <h2 className="section-title">Tools and Technologies</h2>
           <p className="skills-subtitle">
-            Swipe, drag, or filter to explore my full-stack and AI engineering stack.
+            Filter by discipline or scroll across my core full-stack &amp; AI technologies.
           </p>
         </div>
 
         <div className="skills-toolbar" data-aos="fade-up">
-          <div className="skills-filter-bar" role="tablist" aria-label="Filter skills by category">
+          <div className="skills-filter-bar" role="tablist" aria-label="Filter skills">
             <button
               type="button"
               role="tab"
@@ -155,83 +201,66 @@ export default function Skills() {
               className={`skills-filter-btn${selectedCategory === "all" ? " active" : ""}`}
               onClick={() => handleSelectCategory("all")}
             >
-              All ({SKILL_CATEGORIES.length})
+              All ({SKILLS.length})
             </button>
-            {SKILL_CATEGORIES.map((category) => (
+            {SKILL_GROUPS.map((group) => (
               <button
                 type="button"
                 role="tab"
-                key={category.id}
-                aria-selected={selectedCategory === category.id}
+                key={group.id}
+                aria-selected={selectedCategory === group.id}
                 className={`skills-filter-btn${
-                  selectedCategory === category.id ? " active" : ""
+                  selectedCategory === group.id ? " active" : ""
                 }`}
-                onClick={() => handleSelectCategory(category.id)}
+                onClick={() => handleSelectCategory(group.id)}
               >
-                {category.shortLabel}
+                {group.label}
               </button>
             ))}
           </div>
 
-          {selectedCategory === "all" && (
-            <div className="skills-scroll-controls">
-              <button
-                type="button"
-                className="skills-arrow-btn"
-                aria-label="Scroll skills left"
-                disabled={!canScrollLeft}
-                onClick={() => scrollByCard(-1)}
-              >
-                <i className="fa-solid fa-chevron-left" />
-              </button>
-              <button
-                type="button"
-                className="skills-arrow-btn"
-                aria-label="Scroll skills right"
-                disabled={!canScrollRight}
-                onClick={() => scrollByCard(1)}
-              >
-                <i className="fa-solid fa-chevron-right" />
-              </button>
-            </div>
-          )}
+          <div className="skills-scroll-controls">
+            <button
+              type="button"
+              className="skills-arrow-btn"
+              aria-label="Scroll skills left"
+              disabled={!canScrollLeft}
+              onClick={() => scrollByCards(-1)}
+            >
+              <i className="fa-solid fa-chevron-left" />
+            </button>
+            <button
+              type="button"
+              className="skills-arrow-btn"
+              aria-label="Scroll skills right"
+              disabled={!canScrollRight}
+              onClick={() => scrollByCards(1)}
+            >
+              <i className="fa-solid fa-chevron-right" />
+            </button>
+          </div>
         </div>
 
         <div
           ref={trackRef}
-          className={`skills-carousel-track${
-            selectedCategory !== "all" ? " single-focused" : ""
-          }`}
+          className="skills-carousel-track"
           onScroll={updateScrollButtons}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={stopDragging}
           onMouseLeave={stopDragging}
         >
-          {visibleCategories.map((category) => (
+          {visibleSkills.map((skill) => (
             <article
-              className={`skill-category-card ${category.accentClass}`}
-              key={category.id}
+              key={skill.name}
+              className="skill-badge-card iconic-skill-card"
+              style={{ "--skill-accent": skill.color }}
             >
-              <div className="skill-category-top-bar" />
-              <div className="skill-category-header">
-                <div className="skill-badge-circle skill-cat-icon">
-                  <i className={category.iconClass} />
-                </div>
-                <div className="skill-category-heading-group">
-                  <h3 className="skill-badge-name">{category.title}</h3>
-                  <span className="skill-badge-label">{category.subtitle}</span>
-                </div>
-                <span className="skill-count-badge">{category.items.length}</span>
+              <div className="skill-badge-circle iconic-skill-circle">
+                <i className={skill.iconClass} />
               </div>
-
-              <ul className="skill-pill-list">
-                {category.items.map((item) => (
-                  <li className="skill-tech-pill" key={item}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <h3 className="skill-badge-name">{skill.name}</h3>
+              <span className="skill-badge-label">{skill.categoryLabel}</span>
             </article>
           ))}
         </div>
