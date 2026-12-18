@@ -134,7 +134,12 @@ export default function About() {
               <div className="col-md-5" data-aos="fade-right" data-aos-delay="100">
                 <div className="edu-card text-center">
                   <div className="edu-icon-wrap mb-2">
-                    <i className="fa-solid fa-graduation-cap edu-card-icon" />
+                    <img
+                      src="/images/wollo-logo.png"
+                      alt="Wollo University logo"
+                      className="edu-logo-img"
+                      loading="lazy"
+                    />
                   </div>
                   <h3>Wollo University</h3>
                   <p>Software Engineering</p>
@@ -144,7 +149,12 @@ export default function About() {
               <div className="col-md-5" data-aos="fade-left" data-aos-delay="200">
                 <div className="edu-card text-center">
                   <div className="edu-icon-wrap mb-2">
-                    <i className="fa-solid fa-briefcase edu-card-icon" />
+                    <img
+                      src="/images/alpha-logo.jpg"
+                      alt="Alpha University College logo"
+                      className="edu-logo-img"
+                      loading="lazy"
+                    />
                   </div>
                   <h3>Alpha College</h3>
                   <p>Business Management</p>
