@@ -20,8 +20,8 @@ export const projects = [
   {
     id: "chatgpt-clone",
     title: "ChatGPT Clone",
-    address: "chatgpt12-kfq6ir4wa-evangadi7.vercel.app",
-    url: "https://chatgpt12-kfq6ir4wa-evangadi7.vercel.app/",
+    address: "chatgpt-git-main-evangadi7.vercel.app",
+    url: "https://chatgpt-git-main-evangadi7.vercel.app/",
     githubUrl: "https://github.com/biniyammersie/Chatgpt.git",
     image: "/images/chatgpt-project.jpg",
     imageAlt: "ChatGPT Clone project preview",

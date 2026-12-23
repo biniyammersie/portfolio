@@ -125,7 +125,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               <li>
                 <strong>ChatGPT Clone</strong> —{" "}
                 <span className="text-muted">
-                  chatgpt12-kfq6ir4wa-evangadi7.vercel.app
+                  chatgpt-git-main-evangadi7.vercel.app
                 </span>
               </li>
               <li>
